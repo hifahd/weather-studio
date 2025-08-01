@@ -1,0 +1,147 @@
+/* Import Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* Import Tailwind CSS */
+@import 'tailwindcss';
+
+/* Custom design tokens from CLAUDE.md specifications */
+@theme {
+  /* Custom color palette */
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-900: #0c4a6e;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-500: #6b7280;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  --color-amber-400: #fbbf24;
+  --color-blue-400: #60a5fa;
+  --color-purple-400: #a78bfa;
+
+  /* Typography */
+  --font-family-sans: Inter, system-ui, sans-serif;
+  --font-size-base: 1rem;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Responsive breakpoints */
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+
+  /* Custom shadows for glassmorphism */
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --shadow-glass-hover: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+
+  /* Animation durations */
+  --duration-300: 300ms;
+  --duration-500: 500ms;
+}
+
+/* Base styles following CLAUDE.md specifications */
+html {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-900);
+  font-weight: var(--font-weight-normal);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Ensure minimum text size of 14px per accessibility specs */
+small {
+  font-size: max(14px, 0.875rem);
+}
+
+/* Weather card styling per specifications */
+.weather-card {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(229, 231, 235, 0.5);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.weather-card:hover {
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  transition: all var(--duration-300) ease-out;
+}
+
+/* Interactive element transitions */
+.smooth-transition {
+  transition: all var(--duration-300) ease-out;
+}
+
+/* Focus states for accessibility */
+.focus-visible:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-sky-500),
+    0 0 0 4px rgba(14, 165, 233, 0.2);
+}
+
+/* Glassmorphism background effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Text shadows for better readability over backgrounds */
+.text-shadow {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Subtle animations for loading states */
+.pulse-subtle {
+  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .weather-card {
+    border-color: var(--color-gray-500);
+    background: white;
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .smooth-transition,
+  .weather-card:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .pulse-subtle {
+    animation: none !important;
+  }
+}
